@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comprima imagens JPG e PNG em lote de graça. Defina a meta em KB e a resolução mínima e baixe um ZIP. Tudo no navegador, sem enviar fotos a um servidor.">
+  <title>Compressor de imagens online grátis | JPG e PNG em lote</title>
+  <script>
+    for (const type of ['dragenter', 'dragover', 'drop']) {
+      window.addEventListener(type, event => {
+        if (Array.from(event.dataTransfer?.types ?? []).includes('Files')) event.preventDefault();
+      }, { capture: true });
+    }
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Compressor de imagens online grátis</h1>
+      <p>Reduza o tamanho de imagens JPG e PNG em lote, direto no navegador. Escolha a meta em KB, ajuste a resolução mínima e baixe tudo em um ZIP.</p>
+    </header>
+    <p id="startup" role="status">Abra o aplicativo pelo arquivo Abrir.cmd no Explorador de Arquivos do Windows.</p>
+    <section id="workspace" class="panel" aria-label="Importar e comprimir imagens" hidden>
+      <div id="drop" class="drop">
+        <div class="icon" aria-hidden="true">↑</div>
+        <h2>Arraste suas imagens aqui</h2>
+        <p>JPEG e PNG · Até 100 MB por imagem</p>
+        <button type="button" id="select">Selecionar imagens</button>
+        <input type="file" id="files" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden>
+      </div>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <div id="batch" hidden>
+        <div class="settings">
+          <label>Meta por imagem (KB)
+            <input id="target" type="number" inputmode="numeric" min="1" max="102400" step="1" value="500" required>
+          </label>
+          <label>Resolução mínima
+            <select id="scale">
+              <option value="1">100% da largura e altura</option>
+              <option value="0.75">75% da largura e altura</option>
+              <option value="0.7071067811865476">50% do total de pixels</option>
+              <option value="0.5" selected>50% da largura e altura</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint">A compressão pode alterar a imagem. A diferença visual compara os pixels na resolução de saída. PNGs comprimidos saem em WebP, com transparência.</p>
+        <div class="toolbar">
+          <h2 id="count"></h2>
+          <button type="button" id="clear" class="secondary">Limpar lista</button>
+        </div>
+        <ul id="queue" aria-label="Imagens selecionadas"></ul>
+        <div id="progress-area" hidden>
+          <p id="status" role="status"></p>
+          <progress id="progress" aria-label="Progresso da compressão"></progress>
+        </div>
+        <div class="toolbar actions">
+          <button type="button" id="compress">Comprimir imagens</button>
+          <a id="download" class="button" download="imagens-comprimidas.zip" hidden>Baixar ZIP</a>
+        </div>
+      </div>
+    </section>
+    <footer>Use de graça, sem cadastro. Faça quantos lotes quiser. As imagens ficam no seu computador e os arquivos originais são preservados.</footer>
+  </main>
+</body>
+</html>

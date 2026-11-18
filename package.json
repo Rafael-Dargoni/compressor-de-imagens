@@ -1,0 +1,13 @@
+{
+  "name": "compressor-de-imagens",
+  "private": true,
+  "engines": {
+    "node": ">=22.2.0"
+  },
+  "scripts": {
+    "start": "node server.mjs --open"
+  },
+  "dependencies": {
+    "jpegtran-bin": "^7.0.0"
+  }
+}
