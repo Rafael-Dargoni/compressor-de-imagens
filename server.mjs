@@ -67,7 +67,7 @@ const assets = new Map(await Promise.all([
   ['/app.js', 'app.js', 'text/javascript'],
   ['/style.css', 'style.css', 'text/css'],
 ].map(async ([url, name, type]) => [url, {
-  body: await readFile(new URL(name, import.meta.url)),
+  body: await readFile(new URL('./public/' + name, import.meta.url)),
   type: type + '; charset=utf-8',
 }])));
 
